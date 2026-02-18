@@ -126,7 +126,7 @@ public class StudentDataSeeder implements CommandLineRunner {
     students.add(new Student(null, "Bhattacharyya", "Avani", "avani.bhattacharyya@school.com", LocalDate.of(2011, 8, 22), "925 Patel Avenue, Pattadakal, Karnataka", "9876543301"));
     students.add(new Student(null, "Sengupta", "Reyaan", "reyaan.sengupta@school.com", LocalDate.of(2010, 10, 4), "136 Swami Street, Hampi, Karnataka", "9876543302"));
     students.add(new Student(null, "Chowdhury", "Alisha", "alisha.chowdhury@school.com", LocalDate.of(2011, 12, 17), "247 Vivekananda Nagar, Gokarna, Karnataka", "9876543303"));
-    students.add(new Student(null, "Mondal", "Ved", "ved.mondal@school.com", LocalDate.of(2010, 2, 29), "358 Tagore Road, Udupi, Karnataka", "9876543304"));
+    students.add(new Student(null, "Mondal", "Ved", "ved.mondal@school.com", LocalDate.of(2010, 2, 23), "358 Tagore Road, Udupi, Karnataka", "9876543304"));
     students.add(new Student(null, "Barman", "Anika", "anika.barman@school.com", LocalDate.of(2011, 5, 12), "469 Gandhi Street, Murudeshwar, Karnataka", "9876543305"));
 
     return students;

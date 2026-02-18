@@ -40,3 +40,9 @@ out/
 *.log
 application-local.properties
 application-local.yml
+.env
+.env.*
+!.env.example
+
+### macOS ###
+.DS_Store

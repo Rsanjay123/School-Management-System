@@ -1,6 +1,12 @@
 package com.school.school_management.service.impl;
 
+import com.school.school_management.dto.student.StudentCreateRequest;
+import com.school.school_management.dto.student.StudentResponse;
+import com.school.school_management.dto.student.StudentUpdateRequest;
 import com.school.school_management.entity.Student;
+import com.school.school_management.exception.DuplicateResourceException;
+import com.school.school_management.exception.ResourceNotFoundException;
+import com.school.school_management.mapper.StudentMapper;
 import com.school.school_management.repository.StudentRepository;
 import com.school.school_management.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,102 +22,73 @@ public class StudentServiceImpl implements StudentService {
   @Autowired
   private StudentRepository studentRepository;
 
-  /**
-   * @return
-   */
+  @Autowired
+  private StudentMapper studentMapper;
+
   @Override
-  public List<Student> getAllStudents() {
-    return studentRepository.findAll();
+  public List<StudentResponse> getAllStudents() {
+    return studentRepository.findAll().stream()
+        .map(studentMapper::toResponse)
+        .toList();
   }
 
-  /**
-   * @param id
-   * @return
-   */
   @Override
-  public Optional<Student> getStudentById(Long id) {
-    return studentRepository.findById(id);
+  public Optional<StudentResponse> getStudentById(Long id) {
+    return studentRepository.findById(id).map(studentMapper::toResponse);
   }
 
-  /**
-   * @param studentDetails
-   * @return
-   */
   @Override
-  public Student createStudent(Student studentDetails) {
-    Objects.requireNonNull(studentDetails, "Student details cannot be null.");
-    if(studentRepository.existsByEmail(studentDetails.getEmail())) {
-      throw new IllegalArgumentException("A student with the same email already exists.");
+  public StudentResponse createStudent(StudentCreateRequest request) {
+    Objects.requireNonNull(request, "Student details cannot be null.");
+    if (studentRepository.existsByEmail(request.email())) {
+      throw new DuplicateResourceException("A student with the same email already exists.");
     }
-    return studentRepository.save(studentDetails);
+    Student student = studentMapper.toEntity(request);
+    return studentMapper.toResponse(studentRepository.save(student));
   }
 
-  /**
-   * @param id
-   * @param studentDetails
-   * @return
-   */
   @Override
-  public Student updateStudent(Long id, Student studentDetails) {
+  public StudentResponse updateStudent(Long id, StudentUpdateRequest request) {
     Student existingStudent = studentRepository.findById(id)
-        .orElseThrow(() -> new IllegalArgumentException("Student with id " + id + " not found."));
-    if (studentRepository.existsByEmail(studentDetails.getEmail()) && !existingStudent.getEmail().equals(studentDetails.getEmail())) {
-      throw new IllegalArgumentException("A student with the same email already exists.");
+        .orElseThrow(() -> new ResourceNotFoundException("Student with id " + id + " not found."));
+    if (studentRepository.existsByEmail(request.email()) && !existingStudent.getEmail().equals(request.email())) {
+      throw new DuplicateResourceException("A student with the same email already exists.");
     }
-    existingStudent.setFirstName(studentDetails.getFirstName());
-    existingStudent.setLastName(studentDetails.getLastName());
-    existingStudent.setEmail(studentDetails.getEmail());
-    existingStudent.setDateOfBirth(studentDetails.getDateOfBirth());
-    existingStudent.setAddress(studentDetails.getAddress());
-    existingStudent.setPhoneNumber(studentDetails.getPhoneNumber());
+    studentMapper.updateEntity(existingStudent, request);
 
-    return studentRepository.save(existingStudent);
+    return studentMapper.toResponse(studentRepository.save(existingStudent));
   }
 
-  /**
-   * @param id
-   */
   @Override
   public void deleteStudent(Long id) {
     Student existingStudent = studentRepository.findById(id)
-        .orElseThrow(() -> new IllegalArgumentException("Student with id " + id + " not found."));
+        .orElseThrow(() -> new ResourceNotFoundException("Student with id " + id + " not found."));
     studentRepository.delete(existingStudent);
   }
 
-  /**
-   * @param email
-   * @return
-   */
   @Override
-  public Optional<Student> getStudentByEmail(String email) {
-    return studentRepository.findByEmail(email);
+  public Optional<StudentResponse> getStudentByEmail(String email) {
+    return studentRepository.findByEmail(email).map(studentMapper::toResponse);
   }
 
-  /**
-   * @param lastName
-   * @return
-   */
   @Override
-  public List<Student> getStudentsByLastName(String lastName) {
-    return studentRepository.findByLastName(lastName);
+  public List<StudentResponse> getStudentsByLastName(String lastName) {
+    return studentRepository.findByLastName(lastName).stream()
+        .map(studentMapper::toResponse)
+        .toList();
   }
 
-  /**
-   * @param firstName
-   * @return
-   */
   @Override
-  public List<Student> getStudentsByFirstName(String firstName) {
-    return studentRepository.findByFirstName(firstName);
+  public List<StudentResponse> getStudentsByFirstName(String firstName) {
+    return studentRepository.findByFirstName(firstName).stream()
+        .map(studentMapper::toResponse)
+        .toList();
   }
 
-  /**
-   * @param firstName
-   * @param lastName
-   * @return
-   */
   @Override
-  public List<Student> getStudentsByFirstNameAndLastName(String firstName, String lastName) {
-    return studentRepository.findByFirstNameAndLastName(firstName, lastName);
+  public List<StudentResponse> getStudentsByFirstNameAndLastName(String firstName, String lastName) {
+    return studentRepository.findByFirstNameAndLastName(firstName, lastName).stream()
+        .map(studentMapper::toResponse)
+        .toList();
   }
 }
