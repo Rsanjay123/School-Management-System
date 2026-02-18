@@ -1,27 +1,29 @@
 package com.school.school_management.service;
 
-import com.school.school_management.entity.Student;
+import com.school.school_management.dto.student.StudentCreateRequest;
+import com.school.school_management.dto.student.StudentResponse;
+import com.school.school_management.dto.student.StudentUpdateRequest;
 
 import java.util.List;
 import java.util.Optional;
 
 public interface StudentService {
 
-  List<Student> getAllStudents();
+  List<StudentResponse> getAllStudents();
 
-  Optional<Student> getStudentById(Long id);
+  Optional<StudentResponse> getStudentById(Long id);
 
-  Student createStudent(Student studentDetails);
+  StudentResponse createStudent(StudentCreateRequest request);
 
-  Student updateStudent(Long id, Student studentDetails);
+  StudentResponse updateStudent(Long id, StudentUpdateRequest request);
 
   void deleteStudent(Long id);
 
-  Optional<Student> getStudentByEmail(String email);
+  Optional<StudentResponse> getStudentByEmail(String email);
 
-  List<Student> getStudentsByLastName(String lastName);
+  List<StudentResponse> getStudentsByLastName(String lastName);
 
-  List<Student> getStudentsByFirstName(String firstName);
+  List<StudentResponse> getStudentsByFirstName(String firstName);
 
-  List<Student> getStudentsByFirstNameAndLastName(String firstName, String lastName);
+  List<StudentResponse> getStudentsByFirstNameAndLastName(String firstName, String lastName);
 }

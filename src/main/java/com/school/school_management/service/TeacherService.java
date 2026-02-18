@@ -1,6 +1,8 @@
 package com.school.school_management.service;
 
-import com.school.school_management.entity.Teacher;
+import com.school.school_management.dto.teacher.TeacherCreateRequest;
+import com.school.school_management.dto.teacher.TeacherResponse;
+import com.school.school_management.dto.teacher.TeacherUpdateRequest;
 import com.school.school_management.model.AdditionalResponsibilities;
 import com.school.school_management.model.Subject;
 
@@ -9,27 +11,27 @@ import java.util.Optional;
 
 public interface TeacherService {
 
-  List<Teacher> getAllTeachers();
+  List<TeacherResponse> getAllTeachers();
 
-  Optional<Teacher> getTeacherById(Long id);
+  Optional<TeacherResponse> getTeacherById(Long id);
 
-  Teacher createTeacher(Teacher teacherDetails);
+  TeacherResponse createTeacher(TeacherCreateRequest request);
 
-  Teacher updateTeacher(Long id, Teacher teacherDetails);
+  TeacherResponse updateTeacher(Long id, TeacherUpdateRequest request);
 
   void deleteTeacher(Long id);
 
-  Optional<Teacher> getTeacherByEmail(String email);
+  Optional<TeacherResponse> getTeacherByEmail(String email);
 
-  List<Teacher> getTeachersByLastName(String lastName);
+  List<TeacherResponse> getTeachersByLastName(String lastName);
 
-  List<Teacher> getTeachersByFirstName(String firstName);
+  List<TeacherResponse> getTeachersByFirstName(String firstName);
 
-  List<Teacher> getTeachersByFirstNameAndLastName(String firstName, String lastName);
+  List<TeacherResponse> getTeachersByFirstNameAndLastName(String firstName, String lastName);
 
-  List<Teacher> getTeachersBySubject(Subject subject);
+  List<TeacherResponse> getTeachersBySubject(Subject subject);
 
-  List<Teacher> getTeachersByAdditionalResponsibilities(AdditionalResponsibilities additionalResponsibilities);
+  List<TeacherResponse> getTeachersByAdditionalResponsibilities(AdditionalResponsibilities additionalResponsibilities);
 
-  List<Teacher> getTeachersByYearsOfExperienceGreaterThanEqual(Integer yearsOfExperience);
+  List<TeacherResponse> getTeachersByYearsOfExperienceGreaterThanEqual(Integer yearsOfExperience);
 }
